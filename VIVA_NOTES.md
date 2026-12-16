@@ -1,0 +1,20 @@
+# Viva notes — why everything is used
+- **Goal:** collect publication metadata automatically, store it relationally, query and analyse it.
+- **Python:** automation, API communication, data cleaning; course language.
+- **OpenAlex:** richer than Crossref for this brief: authors, institutions, topics, citation counts, open-access status. Free API, metadata only, no full-text download.
+- **API not scraping:** stable JSON; scraping breaks when page layout changes.
+- **requests:** standard HTTP client. **JSON:** API response format, similar to Python dicts.
+- **SQLite:** no server, one file, built into Python. **Oracle scripts:** same logical model for Oracle Live SQL demonstration.
+- **Normalized tables:** works/authors/institutions/topics stored once; link tables handle many-to-many (paper-many authors, author-many papers, paper-many topics).
+- **Primary keys:** unique row identity. **Foreign keys + cascade:** valid links only, no orphan rows.
+- **Unique DOI/OpenAlex ID + upsert:** rerunning updates instead of duplicating.
+- **Author order:** first authorship matters. **Topic score:** how strongly OpenAlex assigns a topic.
+- **Indexes:** faster year/citation/name lookups.
+- **Parameterized SQL:** safety against injection and quoting errors.
+- **JOIN:** answers span tables. **LEFT JOIN:** keep rows without matches. **GROUP BY/COUNT/AVG:** trend summaries. **Self-join:** co-authors. **LIKE/LOWER:** case-insensitive title search.
+- **Pandas + charts:** turn query results into findings (growth, leading topics/institutions, OA share).
+- **Demo data labelled source='demo':** offline demo works, never mixed silently with live data.
+- **Pagination + retry/backoff:** collect more than one page; survive temporary rate limits.
+- **Limitations:** metadata can be incomplete; citations favour older papers; topic assignment is algorithmic; same-name authors are reduced by OpenAlex IDs/ORCID but not perfectly; live API has rate limits.
+- **Future work:** ORCID enrichment, citation network graph, dashboard, scheduled collection, export live data to Oracle.
+- **One line:** Python collects, the database stores, SQL retrieves, Pandas explains.

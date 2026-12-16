@@ -1,0 +1,38 @@
+Works analysed: 14
+Open access: 11
+Average citations: 119.4
+
+Papers by year
+ publication_year  papers  avg_citations  open_access
+             2021       2          115.0            1
+             2022       2          137.0            2
+             2023       3          191.3            2
+             2024       3          116.0            2
+             2025       4           61.5            4
+
+Papers by topic
+                 topic_name  papers  avg_citations
+            Data Management       5           88.8
+           Machine Learning       4          120.8
+Natural Language Processing       3          186.3
+         Health Informatics       2           93.0
+
+Institutions
+                institution_name country_code  papers  citations
+           Politecnico di Milano           IT       8        755
+University of Naples Federico II           IT       7       1150
+           University of Bologna           IT       7        522
+            University of Oxford           GB       6        917
+
+Most cited
+                                      title  publication_year  cited_by_count  is_open_access                    doi
+Large Language Models for Literature Search              2023             301               1 10.5555/trend.demo.007
+       Neural Models for Text Understanding              2022             210               1 10.5555/trend.demo.003
+   Responsible Machine Learning in Practice              2023             176               1 10.5555/trend.demo.005
+        Citation Networks and Collaboration              2024             156               0 10.5555/trend.demo.010
+       Learning from Research Data at Scale              2021             142               1 10.5555/trend.demo.001
+        Clinical Data Pipelines and Privacy              2024             119               1 10.5555/trend.demo.008
+          Knowledge Graphs for Universities              2023              97               0 10.5555/trend.demo.006
+       AI Assistants for Research Discovery              2025              92               1 10.5555/trend.demo.012
+      Databases for Scientific Publications              2021              88               0 10.5555/trend.demo.002
+               Topic Trends in Data Science              2024              73               1 10.5555/trend.demo.009
