@@ -7,11 +7,12 @@ import pandas as pd
 import streamlit as st
 from database import DB_PATH, create_schema
 from demo_data import seed_demo
+from collect_real_data import collect
 
 st.set_page_config(page_title="Research Trend Observatory", layout="wide")
 # If a real database was uploaded to the repo root, use it.
 _root_db = os.path.join(os.path.dirname(__file__), "research_trends.db")
-if os.path.exists(_root_db):
+if os.path.exists(_root_db) and not os.path.exists(DB_PATH):
     os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
     shutil.copy(_root_db, DB_PATH)
 create_schema()
@@ -34,6 +35,20 @@ topics = load("SELECT DISTINCT topic_name FROM topics ORDER BY topic_name").topi
 insts = load("SELECT DISTINCT institution_name FROM institutions ORDER BY institution_name").institution_name.tolist()
 
 with st.sidebar:
+    st.header("Live crawl")
+    st.write("Collect real papers now from Crossref + OpenAlex and rebuild the database.")
+    crawl_rows = st.number_input("Papers to crawl", 10, 200, 100, step=10)
+    if st.button("Crawl real data now"):
+        bar = st.progress(0, text="Starting crawl...")
+        def _progress(saved, target, title):
+            bar.progress(saved / target, text=f"{saved}/{target}: {title[:60]}")
+        try:
+            saved = collect(target=int(crawl_rows), output=DB_PATH, progress=_progress)
+            st.cache_data.clear()
+            st.success(f"Crawled {saved} real papers. Reloading...")
+            st.rerun()
+        except Exception as e:
+            st.error(f"Crawl failed: {e}")
     st.header("Filters")
     search = st.text_input("Search title")
     year_range = st.slider("Year range", int(min(years)), int(max(years)),
