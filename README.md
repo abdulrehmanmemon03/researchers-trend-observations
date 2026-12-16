@@ -48,7 +48,7 @@ duplicates on rerun.
 - `analysis.py` Pandas summaries, CSV exports and charts
 - `demo_data.py` clearly labelled offline demo records (`source='demo'`)
 - `queries_sqlite.sql`, `oracle_schema.sql`, `oracle_queries.sql` SQL scripts
-- `VIVA_NOTES.md`, `REAL_DATA_NOTES.md`, `QUERY_COOKBOOK.md` documentation
+- , `REAL_DATA_NOTES.md`, `QUERY_COOKBOOK.md` documentation
 - `project_report.md` written report
 
 ## Limitations
