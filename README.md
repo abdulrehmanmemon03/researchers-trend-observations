@@ -1,5 +1,5 @@
 # Research Trend Observatory
-Fundamentals of Programming and Data Management project.
+Fundamentals of Programming and Data Management project by Abdul Rehman Memon.
 
 Collects researchers' publication metadata from the OpenAlex API, stores it in a
 normalized SQL database, and answers research-trend questions with SQL and Pandas.
