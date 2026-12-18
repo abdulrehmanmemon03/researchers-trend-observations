@@ -1,5 +1,5 @@
 # Research Trend Observatory
-Fundamentals of Programming and Data Management project by Abdul Rehman Memon.
+Fundamentals of Programming and Data Management project by Abdul Rehman Memon (D03000398) & Ali Hussain (D03000316).
 
 Collects researchers' publication metadata by live crawling, stores it in a
 normalized SQL database, and answers research-trend questions with SQL, Pandas
